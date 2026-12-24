@@ -1,5 +1,16 @@
-# REQUIREMENTS — Machine-Age-2027
+# SOVIA · MACHINE AGE 요구사항
 
-Product-specific requirements, SWUs and acceptance conditions: UNASSESSED.
-This is a placeholder, NOT authorization to reduce or invent product scope.
-Before implementation import the approved blueprint and assign REQ IDs, module contracts, dependencies and allowed paths.
+2026-12-24 KST · 설계 기준 main@28a1a6bfa127be5f3af039dff63fe811644f32f0
+
+[README](README.md)의 REQ-M1~M4를 유지한다. 분석 → 개선안 → 모의 실행 → 사람 승인 → 로컬 적용 → 성과 비교 흐름을 SOVIA가 관리한다.
+
+- REQ-M5 · 내부 AX 워크스페이스에서 근거, 규정 버전, 계획 변경점, 예상 효과와 실제 결과를 구분한다. 담당자가 승인하거나 반려하며 AI와 외부 서비스는 승인 권한을 갖지 않는다.
+- REQ-M6 · 각 어댑터는 독립적으로 연결·해제한다. 요청은 계약 버전, 사건 ID, 입력 및 계획 버전, 요청 ID, 필요한 최소 필드만 담는다. 결과에는 출처, 모의 또는 실연동 여부, 상태, 근거 참조를 남긴다. 미지원 버전, 오류, 시간 초과는 성공으로 간주하지 않는다.
+- REQ-M7 · 연결 해제 시 새 호출을 중지하고 이전 연결의 늦은 결과를 무시한다. 실행 여부가 불명확하면 조회·대조 전 재실행하지 않는다. 재연결 후 입력, 규정, 승인 유효성을 다시 확인한다. 필수 근거가 없는 건만 보류한다.
+
+## 인수 시험 계획
+
+1. 다른 프로젝트, 계정, 외부망 없이 구매 100개와 업무 12건을 각각 재생한다. 76개 확인, 이전 승인 차단, 7건 처리 및 중복 0건이 기대값이다.
+2. 각 연결을 하나씩 켜고 끈다. 필수 외부 증명이 없는 건은 보류하고 독립 건은 계속 처리한다. 전화 정정만으로 지급이 승인되지 않아야 한다.
+3. 응답 지연, 연결 해제, 규정 변경, 재연결, 중복 요청을 순서대로 주입한다. 만료 승인과 중복 실행을 차단하고 기록을 대조한다.
+4. 이 저장소에서만 계약 시험을 실행한다. 로컬 시연, 모의 계약 시험, 실제 연동 결과를 따로 보고한다. 타 저장소의 빌드, 배포, 완료 조건, 진척률에 연결하지 않는다.
