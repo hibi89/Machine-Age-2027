@@ -4,7 +4,7 @@
 
 BOA는 기업이 데이터 유입, 접근, AI 처리, 보존, 반출을 직접 통제하는 SOVIA의 첫 형태다. MACHINE AGE는 이 플랫폼을 처음 통합 시연하는 목표다. 대회 종료 뒤에도 같은 사건 기록과 정책을 바탕으로 연결 범위를 넓힌다.
 
-통합 관제 화면은 어디에서 무슨 일이 일어났는지 보여준다. BOA의 몸을 따라 멈춘 지점을 선택하면 AX 워크스페이스에서 근거를 확인하고 조치한다. 같은 기능을 키보드와 텍스트 목록으로도 제공한다.
+**ORBIT은 BOA의 통합 관제 화면이다.** 전체 현황, 에이전트, 실행 흐름과 병목, 비용, 승인 대기, 장애와 복구, 권한과 감사를 한 사건 ID로 연결한다. 첫 시연에서는 전체 현황에서 실행 흐름을 따라 승인 대기 사유까지 확인한다. BOA의 몸을 따라 멈춘 지점을 선택하면 AX 워크스페이스에서 근거를 확인하고 조치한다. 같은 기능을 키보드와 텍스트 목록으로도 제공한다.
 
 [전체 기술 스택과 단계별 계획](STACK.md) · [검증 항목](REQUIREMENTS.md)
 
@@ -25,7 +25,8 @@ A team lead wants to automate repetitive work without losing control of exceptio
 | 출처 대조 | 합성 자료로 중복 수량과 근거 확인 | Cognizant |
 | 전화 확인 | 확인이 필요한 건만 보류 | Twilio |
 | 규정 비교 | 버전이 명시된 예시 규정으로 대안 비교 | RuleLens |
-| 모의 실행 | 격리된 로컬 업무함에서 결과 예측 | ORBIT |
+| 모의 실행 | SOVIA가 격리된 로컬 업무함에서 결과 예측 | 외부 연결 불필요 |
+| 통합 관제 | ORBIT 화면에 로컬 사건 기록 표시 | 독립 ORBIT 서비스의 이벤트 연동 |
 | 승인 통제 | 최신 승인 확인과 중복 실행 차단을 항상 적용 | Arbitrum을 통한 외부 검증 |
 
 연결은 기본적으로 꺼 둔다. 각 기능을 SOVIA 쪽 어댑터로 분리하고 MCP는 선택 가능한 연결 방식으로 둔다. 다른 저장소가 없어도 설치·기동·독립 시연이 가능해야 한다. 외부 증명이 필수인 건은 연결이 끊기면 보류한다. 로컬 예시를 실제 검증으로 대체 표시하지 않는다.
@@ -56,7 +57,7 @@ flowchart TD
 
 1. REQ-M1 · Read a CSV event log with case ID, reference, step, owner, category and elapsed seconds. Group repeated steps and rank them by observed effort. Exclude exceptions from savings estimates.
 2. REQ-M2 · Use a local model to propose a routing rule with examples and counterexamples. Show evidence and assumptions. Validate against allowed queue names. Missing owners, ambiguous cases, duplicated references and invalid outputs require review.
-3. REQ-M3 · Use an ORBIT-compatible adapter to simulate assignments in an isolated queue. Bind approval to the exact plan version and input snapshot. Rejected or stale plans cannot execute. No external writes during preview.
+3. REQ-M3 · Simulate assignments in SOVIA’s isolated local queue. Expose run status to the ORBIT dashboard through read-only events. Bind approval to the exact plan version and input snapshot. Rejected or stale plans cannot execute. No external writes during preview.
 4. REQ-M4 · Apply approved assignments to a local demo queue. Persist a unique action key per case and plan version, record each result and retry only failed actions. Report actual processing time separately from projected savings.
 
 ## Reuse and evaluation
@@ -75,7 +76,7 @@ AX Hackathons 2027 — public Haechong development workspace
 
 ## SOVIA 연동 설계 · 2026-12-24
 
-**MACHINE AGE · SOVIA의 역할** — 반복되는 대조와 승인 요청을 찾아 ORBIT 연동 방식으로 모의 실행한다. 독립 시연에서는 합성 기록만으로 변경 전후 계획을 비교하고, 승인받은 최신 계획에 한해 로컬 업무함을 갱신한다. 재시도해도 중복 등록이 없어야 한다.
+**MACHINE AGE · SOVIA의 역할** — 반복되는 대조와 승인 요청을 찾아 격리된 업무함에서 모의 실행한다. ORBIT에서 보류 사유를 선택하면 해당 사건의 AX 워크스페이스가 열린다. 승인과 실행 권한은 SOVIA 서버가 검사한다. 독립 시연에서는 합성 기록만으로 변경 전후 계획을 비교하고, 승인받은 최신 계획에 한해 로컬 업무함을 갱신한다. 재시도해도 중복 등록이 없어야 한다.
 
 **공통 기반**은 출처 대조와 승인 버전 확인이라는 두 규칙이다. Cognizant와 Arbitrum 서비스는 독립 실행에 필요하지 않다. Twilio는 현장 확인이 필요할 때만 연결한다. 전화 연결이 없어도 자료로 확인된 건은 진행하고, 확인이 필요한 건은 보류한다.
 
