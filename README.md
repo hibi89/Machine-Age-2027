@@ -1,10 +1,30 @@
-# SOVIA · AX Workspace
+# SOVIA
 
 Pre-competition design • MACHINE AGE • 2026-12-24
 
 A team lead wants to automate repetitive work without losing control of exceptions. SOVIA identifies a candidate step, previews the proposed action and lets a reviewer decide whether to apply it.
 
-## Demonstration
+## MACHINE AGE · SOVIA 첫 통합 시연
+
+2027년 3월 공개 목표인 **SOVIA**가 출품 제품이다. **AX 워크스페이스**는 SOVIA 내부에서 담당자가 근거와 변경 전후를 비교하고 승인·반려한 뒤 처리 결과를 보는 화면이다.
+
+첫 장면에서 총액 100만 원은 그대로지만 지급 대상이 바뀐다. SOVIA는 이전 승인을 멈추고 중복 물량과 변경된 규정을 보여준다. 담당자가 새 배분을 승인해야 로컬 시연 업무함에 한 번 반영한다. 실제 지급은 없다.
+
+### 독립 개발과 선택 연결
+
+| 역할 | 연결 없이 실행하는 범위 | 필요할 때 연결할 대상 |
+|---|---|---|
+| 출처 대조 | 합성 자료로 중복 수량과 근거 확인 | Cognizant |
+| 전화 확인 | 확인이 필요한 건만 보류 | Twilio |
+| 규정 비교 | 버전이 명시된 예시 규정으로 대안 비교 | RuleLens |
+| 모의 실행 | 격리된 로컬 업무함에서 결과 예측 | ORBIT |
+| 승인 통제 | 최신 승인 확인과 중복 실행 차단을 항상 적용 | Arbitrum을 통한 외부 검증 |
+
+연결은 기본적으로 꺼 둔다. 각 기능을 SOVIA 쪽 어댑터로 분리하고 MCP는 선택 가능한 연결 방식으로 둔다. 다른 저장소가 없어도 설치·기동·독립 시연이 가능해야 한다. 외부 증명이 필수인 건은 연결이 끊기면 보류한다. 로컬 예시를 실제 검증으로 대체 표시하지 않는다.
+
+[요구사항과 연결 시험](REQUIREMENTS.md) · [인계](HANDOFF.md) · [현재 상태](STATUS.md)
+
+## Demonstration · Independent routing test
 
 Load 12 synthetic service requests. Eight contain a clear routing category, two lack an owner and two share a duplicate reference. Preview eight proposed assignments and four exceptions. Reject one proposal, approve seven, then retry the batch. The local queue should show seven assignments and zero duplicates. This is a target scenario, not a measured result.
 
@@ -33,7 +53,7 @@ flowchart TD
 
 ## Reuse and evaluation
 
-Potential inputs include Twilio-style transcripts and Cognizant-style task descriptions. An optional Arbitrum receipt may reference a synthetic event only. No account, call or blockchain transaction should be required for the demo. Reuse the event format after a rights check. The new work is the discovery, simulation and supervised execution loop.
+Local fixtures exercise evidence checks and approval controls. Live providers are optional. An optional Arbitrum receipt may reference a synthetic event only. No account, call or blockchain transaction should be required for the demo. Reuse the event format after a rights check. The new work is the discovery, simulation and supervised execution loop.
 
 Check the 12-case fixture, a changed plan after approval, offline model failure, interrupted execution and replay. Compare manual and assisted runs on identical cases. Report reviewer time, incorrect assignments and duplicate writes.
 
@@ -49,7 +69,7 @@ AX Hackathons 2027 — public Haechong development workspace
 
 **MACHINE AGE · SOVIA의 역할** — 반복되는 대조와 승인 요청을 찾아 ORBIT 연동 방식으로 모의 실행한다. 독립 시연에서는 합성 기록만으로 변경 전후 계획을 비교하고, 승인받은 최신 계획에 한해 로컬 업무함을 갱신한다. 재시도해도 중복 등록이 없어야 한다.
 
-**공통 기반**은 Cognizant의 출처 대조와 Arbitrum의 승인 버전 확인이다. Twilio는 현장 확인이 필요할 때만 연결한다. 전화 연결이 없어도 자료로 확인된 건은 진행하고, 확인이 필요한 건은 보류한다.
+**공통 기반**은 출처 대조와 승인 버전 확인이라는 두 규칙이다. Cognizant와 Arbitrum 서비스는 독립 실행에 필요하지 않다. Twilio는 현장 확인이 필요할 때만 연결한다. 전화 연결이 없어도 자료로 확인된 건은 진행하고, 확인이 필요한 건은 보류한다.
 
 ### 구매 100개로 보는 연결 순서
 
