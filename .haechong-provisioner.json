@@ -1,0 +1,12 @@
+{
+  "policy_branch": "kmong-productization",
+  "policy_repo": "hibi89/hackathon-command-center-2026",
+  "policy_sha": "abefa31a40c191b6f5665a7d9c314126f55947e9",
+  "product_implementation": "NOT_STARTED",
+  "product_verification": "UNASSESSED",
+  "project": "AX Hackathons 2027",
+  "repository": "hibi89/Machine-Age-2027",
+  "request_id": "ax-hackathons-20261224-01",
+  "schema_version": 1,
+  "visibility": "public"
+}
