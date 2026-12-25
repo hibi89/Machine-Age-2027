@@ -1,5 +1,15 @@
 # SOVIA 1.0 · BOA
 
+## 확정 구성 · 2026-12-25
+
+ORBIT에서 승인 대기 사건을 열어 AX 워크스페이스에서 배분 변경을 확인한다. 새 승인 뒤 모의 업무함에 한 번만 반영한다.
+
+**검증 설계** — QE는 권한, 관제 지연과 재연결을 확인한다. ML은 승인 지연을 경고한다. 낮은 위험값도 필수 승인을 해제할 수 없다.
+
+**다음 검증** — 동일한 알림 수에서 기한순 방식과 놓친 지연, 오경보, 사전 경고 시간을 비교한다. 예측기 중단 시 승인 결과가 유지되어야 한다.
+
+[Design](REQUIREMENTS.md) · [Portfolio](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [ML protocol](https://github.com/hibi89/IL-LABS-SOVIA/blob/main/docs/ML-ANALYSIS.md)
+
 **첫 세대 설계 · 구현과 검증 전**
 
 BOA는 기업이 데이터 유입, 접근, AI 처리, 보존, 반출을 직접 통제하는 SOVIA의 첫 형태다. MACHINE AGE는 이 플랫폼을 처음 통합 시연하는 목표다. 대회 종료 뒤에도 같은 사건 기록과 정책을 바탕으로 연결 범위를 넓힌다.
