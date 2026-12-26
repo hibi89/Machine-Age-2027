@@ -1,5 +1,7 @@
 # SOVIA · MACHINE AGE 요구사항
 
+> 2026-12-26 · 자체 ML 분석 엔진과 IL LABS Quality Engine(QE)은 설계·구현·검수·발표 범위에서 제외한다. 일반 회귀 시험과 대회 필수 기술은 유지한다.
+
 2026-12-24 KST · 설계 기준 main@28a1a6bfa127be5f3af039dff63fe811644f32f0
 
 [README](README.md)의 REQ-M1~M4를 유지한다. 분석 → 개선안 → 모의 실행 → 사람 승인 → 로컬 적용 → 성과 비교 흐름을 SOVIA가 관리한다.
